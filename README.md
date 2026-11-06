@@ -11,7 +11,8 @@
 - 👤 Validation humaine avant chaque candidature (for security !).
   
 ### Architecture
-- **Hermes Agent (VPS)**  : analyse et raisonnement IA. (VPS using for security of your data : VPS Cloud like : Hostinger, AWS, GoogleCloud, OracleCloud)
+- **Hermes Agent (VPS)**  : analyse et raisonnement IA.
+ > (VPS using for security of your data : VPS Cloud like : Hostinger, AWS, GoogleCloud, OracleCloud)
 - **n8n** : orchestration et automatisation des workflows (include API key !).
 - **Supabase** : base de données centralisée. (postgre)
 - **Docker** : déploiement des services. (for isolation/security)
