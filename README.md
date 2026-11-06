@@ -9,3 +9,13 @@
 - 📝 Génération personnalisée de CV et lettres de motivation.
 - 🔔 Suivi des candidatures et relances.
 - 👤 Validation humaine avant chaque candidature.
+  
+### Architecture
+- **Hermes Agent** : analyse et raisonnement IA.
+- **n8n** : orchestration et automatisation des workflows.
+- **Supabase** : base de données centralisée.
+- **Docker** : déploiement des services.
+- **Tailscale** : communication sécurisée entre les infrastructures.
+
+### Objectif final
+Construire un assistant personnel de recrutement, modulaire, sécurisé et évolutif, capable de simplifier et d'optimiser l'ensemble du processus de candidature.
