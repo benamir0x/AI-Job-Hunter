@@ -17,7 +17,7 @@
 - **Supabase** : base de données centralisée. (postgre)
 - **Docker** : déploiement des services. (for isolation/security)
 - **Tailscale** : communication sécurisée entre les infrastructures. (mesh network/WireGuard)
->> ? To see later to publish by using CloudFlare domain name?
+>> ? To see later to publish by using CloudFlare domain name? test via Vercel / OVH / Tailscale
 
 ### Objectif final
 Construire un assistant personnel de recrutement, modulaire, sécurisé et évolutif, capable de simplifier et d'optimiser l'ensemble du processus de candidature.
