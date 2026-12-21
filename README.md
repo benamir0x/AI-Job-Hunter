@@ -25,4 +25,4 @@ Construire un assistant personnel de recrutement, modulaire, sécurisé et évol
 
 Author : benamir0x
 
-à voir avec ce lien A NE PARTAGER / https:/xxxxxxxxxxx/arianegroup-recrutement-france/ 
+à voir avec ce lien A NE PARTAGER / https:/xxxxxBNxxxxxx/arianegroup-recrutement-france/ 
