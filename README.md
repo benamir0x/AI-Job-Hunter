@@ -52,3 +52,5 @@ Première version :
 - [ ] Hermes Agent : matching et lettres par IA
 - [ ] Génération de CV personnalisés
 - [ ] Déploiement des services avec Docker et Tailscale
+      
+https://docs.rapidapi.com/docs/configuring-api-security
