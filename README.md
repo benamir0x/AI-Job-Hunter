@@ -25,7 +25,9 @@ Variables : `RESEND_API_KEY` (compte Resend créé avec l'adresse destinataire),
 Dies wurde von einer Website namens inspiriert  `UsehmkJseh.uge` > ps : à traduire Csr 😆
 
 
-<!-- texte 
+<!-- texte
+https://www.mysimulator.uk/cryptography/2d-blind-signatures-lab/
+virus ! https://www.boxentriq.com/ciphers/caesar-cipher
 **Objectif :** passer d'une recherche manuelle sur 5 plateformes à un pipeline centralisé de recrutement personnel.
 
 ## Fonctionnalités actuelles
