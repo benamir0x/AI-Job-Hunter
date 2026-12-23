@@ -2,233 +2,187 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AI-Job-Hunter</title>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#10213a;--muted:#55657c;--bg:#f5f8fc;--card:#fff;--blue:#1f4fe0;--soft:#e7eeff;--amber:#955300;--line:#d9e2ef}
+:root{--a:#6d5dfc;--b:#ff6aa9;--ink:#171a35;--bg:#f6f5ff;--card:#ffffffee;--line:#dedcf5}
+body.dark{--ink:#eafff6;--bg:#07131a;--card:#0f222bee;--line:#1f4250}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
-nav,main,header>div{max-width:920px;margin:auto;padding-left:20px;padding-right:20px}
-nav{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px;font-weight:800}
-header{background:linear-gradient(var(--card),var(--soft));border-bottom:1px solid var(--line)}
-header>div{padding-top:40px;padding-bottom:48px;text-align:center}
-h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 16px}
-header p{color:var(--muted);font-size:1.15rem;max-width:34em;margin:0 auto 24px}
-.cta{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:14px 28px;border-radius:99px;font-weight:600}
-ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding:0;margin:40px 0 0;text-align:left;list-style-position:inside}
-li{border-top:3px solid var(--blue);padding-top:10px;font-weight:600}
-main{padding-top:32px;padding-bottom:64px}
-input,textarea,select,button{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
-input,textarea{width:100%}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-button{cursor:pointer;background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
-button.alt{background:var(--soft);border-color:var(--soft);color:var(--blue)}
-a{color:var(--blue)}
-.row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;align-items:center}
-.row>input{flex:1;min-width:180px}
-details,#search{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:0 0 16px}
-summary{cursor:pointer;font-weight:600}
-#stats{font-weight:600;margin-top:32px}
-article{display:grid;grid-template-columns:68px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}
-article h2{font-size:1.2rem;line-height:1.3;margin:0}
-.score{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--blue);background:radial-gradient(var(--card) 58%,transparent 60%),conic-gradient(var(--blue) calc(var(--p)*1%),var(--soft) 0)}
-.late{color:var(--amber);font-weight:600}
-@media (max-width:560px){article{grid-template-columns:1fr}#search>*{width:100%}}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Sora,system-ui,sans-serif;transition:background .6s}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+main{max-width:980px;margin:auto;padding:40px 16px}
+h1{font-size:clamp(2rem,6vw,3.6rem);line-height:1.1;text-align:center;margin:0 0 24px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin:16px 0}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.row>*{flex:1;min-width:160px}
+input,select,textarea,button,.btn{font:inherit;padding:13px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{width:100%;border-radius:14px;margin-top:12px}
+button,.btn{cursor:pointer;border:0;background:linear-gradient(100deg,var(--a),var(--b));color:#10102a;font-weight:600;text-align:center;text-decoration:none}
+:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.grid .box{margin:0;display:flex;flex-direction:column;gap:10px}
+.logo{align-self:flex-start;padding:4px 14px;border-radius:99px;color:#fff;font-weight:800}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b));animation:grow 1s ease-out}
+@keyframes grow{from{width:0}}
+@media (prefers-reduced-motion:reduce){.bar i{animation:none}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<header>
-<nav><span>AI-Job-Hunter</span><a href="#app">Mon espace</a></nav>
-<div>
-  <h1>Les bonnes offres, triées pour vous.</h1>
-  <p>Chargez votre CV, lancez une recherche et préparez vos candidatures au même endroit. Vous gardez la main sur chaque envoi.</p>
-  <a class="cta" href="#app">Commencer ma recherche</a>
-  <ol><li>Ajoutez votre CV</li><li>Comparez les offres</li><li>Relisez et postulez</li></ol>
-</div>
-</header>
-<main id="app">
-
-<details open><summary>Mon profil</summary>
-  <div class="row"><input id="name" placeholder="Nom et prénom"><input id="skills" placeholder="Compétences séparées par des virgules : docker, n8n, linux"></div>
-  <div class="row"><label>Mon CV (PDF ou .txt) <input id="cv" type="file" accept=".pdf,.txt"></label></div>
-  <textarea id="pitch" rows="3" placeholder="Mon parcours en 2 ou 3 phrases (repris dans les lettres)"></textarea>
-</details>
-
-<form id="search" class="row">
-  <input id="q" placeholder="Poste recherché" required>
-  <input id="city" placeholder="Ville">
-  <input id="pwd" type="password" placeholder="Mot de passe de l'app" required>
-  <button>Rechercher</button>
-</form>
-<div class="row" id="links"></div>
-
-<details><summary>Ajouter une offre à la main</summary>
-  <form id="add">
-    <div class="row"><input id="aTitle" placeholder="Intitulé" required><input id="aCompany" placeholder="Entreprise" required><input id="aUrl" type="url" placeholder="Lien de l'offre"></div>
-    <textarea id="aDesc" rows="4" placeholder="Collez la description"></textarea>
-    <button>Ajouter l'offre</button>
+<canvas id="bg" aria-hidden="true"></canvas>
+<main>
+<h1>Votre CV trouve sa direction.</h1>
+<div class="box">
+  <label>Ajoutez votre CV (PDF, Word .docx ou .txt). Il reste sur votre appareil.<br><input id="cv" type="file" accept=".pdf,.docx,.txt"></label>
+  <p id="msg" role="status"></p>
+  <form id="search" class="row">
+    <input id="q" placeholder="Métier recherché">
+    <input id="city" placeholder="Ville">
+    <select id="type" aria-label="Type de contrat"><option>Stage</option><option>Alternance</option><option>CDI</option><option>CDD</option><option>Intérim</option><option>Job étudiant</option></select>
+    <button>Rechercher</button>
   </form>
-</details>
-
-<p id="msg" role="status"></p>
-<p id="stats"></p>
-<div class="row"><label for="filter">Afficher</label><select id="filter"></select></div>
-<div id="list"></div>
+</div>
+<section id="skills" class="box" hidden></section>
+<div id="offers" class="grid"></div>
+<section id="letterBox" class="box" hidden>
+  <h2>Lettre de motivation</h2>
+  <div class="row"><input id="name" placeholder="Prénom Nom"><input id="school" placeholder="Formation et établissement"><input id="company" placeholder="Entreprise"><input id="job" placeholder="Poste"></div>
+  <p><button id="gen" type="button">Générer le brouillon</button></p>
+  <textarea id="letter" rows="18" aria-label="Lettre"></textarea>
+  <p><button id="dl" type="button">Télécharger en .docx</button></p>
+</section>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
-const $ = (id) => document.getElementById(id);
-const STATUS = ["Nouvelle", "À postuler", "Envoyée", "Entretien", "Refusée"];
-const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { $("msg").textContent = "Sauvegarde impossible dans ce navigateur."; } };
-let jobs = load("jobs", []);
-const profile = load("profile", {});
-const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const norm = (s) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+const $=id=>document.getElementById(id);
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/\p{M}/gu,"").replace(/[^a-z0-9+#]+/g," ");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const DOMAINS={
+ info:{dark:1,a:"#00e5a0",b:"#38bdf8",glyphs:["</>","{ }","01","git","=>","#"],keys:"python,java,javascript,linux,docker,sql,git,html,css,react,php,cybersecurite,reseau,devops",roles:["Développeur","Technicien informatique","Administrateur systèmes et réseaux"]},
+ elec:{dark:1,a:"#ffd166",b:"#4cc9f0",glyphs:["Ω","⏚","V","Hz","~"],keys:"electronique,arduino,capteurs,pwm,systemes embarques,c++,automatisme,electrotechnique,electrique,schemas",roles:["Technicien électronique","Systèmes embarqués","Automaticien"]},
+ com:{a:"#ff8a5b",b:"#ff5fa2",glyphs:["€","%","★"],keys:"marketing,vente,communication digitale,seo,reseaux sociaux,prospection,crm,commerce",roles:["Assistant marketing","Commercial","Chargé de communication"]},
+ gestion:{a:"#4f7cff",b:"#2dd4bf",glyphs:["Σ","€","✓"],keys:"comptabilite,gestion,finance,excel,paie,ressources humaines,facturation,sap",roles:["Assistant de gestion","Comptable","Assistant RH"]},
+ sante:{a:"#22c1a7",b:"#7aa8ff",glyphs:["+","♥"],keys:"soins,patient,infirmier,aide soignant,pharmacie,sante,petite enfance",roles:["Aide-soignant","Préparateur en pharmacie","Agent de soins"]},
+ autre:{a:"#6d5dfc",b:"#ff6aa9",glyphs:[],keys:"",roles:["Assistant","Employé polyvalent","Conseiller clientèle"]}};
+const SOFT="autonomie,autonome,rigueur,rigoureux,equipe,communication,organisation,curieux,curiosite,adaptabilite,perseverance,creativite,imaginatif,ambitieux,ponctuel".split(",");
+const SITES=[["LinkedIn","#0a66c2",(q,c)=>`https://www.linkedin.com/jobs/search/?keywords=${q}&location=${c||"France"}`],
+ ["Indeed","#2557a7",(q,c)=>`https://fr.indeed.com/jobs?q=${q}&l=${c}`],
+ ["Welcome to the Jungle","#343434",q=>`https://www.welcometothejungle.com/fr/jobs?query=${q}`],
+ ["HelloWork","#b3124f",(q,c)=>`https://www.hellowork.com/fr-fr/emploi/recherche.html?k=${q}&l=${c}`]];
+let domain="autre",hard=[],soft=[];
 
-function score(j) {
-  const skills = (profile.skills || "").split(",").map((s) => norm(s.trim())).filter(Boolean);
-  const text = norm(`${j.title} ${j.description}`);
-  const hit = skills.filter((s) => new RegExp(`(^|[^a-z0-9])${s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z0-9])`).test(text));
-  return { pct: skills.length ? Math.round((hit.length / skills.length) * 100) : 0, hit };
+function count(text,list){return list.map(k=>[k,text.split(` ${k} `).length-1]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1])}
+
+async function readCV(f){
+ if(/\.pdf$/i.test(f.name)){
+  pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const pdf=await pdfjsLib.getDocument({data:await f.arrayBuffer(),isEvalSupported:false}).promise;
+  let t="";for(let i=1;i<=pdf.numPages;i++)t+=(await(await pdf.getPage(i)).getTextContent()).items.map(x=>x.str).join(" ")+" ";
+  return t;
+ }
+ if(/\.docx$/i.test(f.name)){
+  const z=await JSZip.loadAsync(f);
+  return (await z.file("word/document.xml").async("string")).replace(/<\/w:p>/g," ").replace(/<[^>]+>/g,"");
+ }
+ return f.text();
 }
 
-function addJobs(found) {
-  const key = (j) => norm(`${j.title}|${j.company}|${j.city || ""}`);
-  const known = new Set(jobs.map(key));
-  const fresh = found.filter((j) => !known.has(key(j)) && known.add(key(j)));
-  jobs.push(...fresh.map((j) => ({ ...j, id: crypto.randomUUID(), status: "Nouvelle" })));
-  save("jobs", jobs);
-  render();
-  return fresh.length;
-}
-
-function letter(j) {
-  const { hit } = score(j);
-  return `Objet : candidature au poste de ${j.title}\n\nMadame, Monsieur,\n\nVotre offre de ${j.title} chez ${j.company} a retenu mon attention. ${profile.pitch || ""}\n\n${hit.length ? `Je peux notamment vous apporter mes compétences en ${hit.join(", ")}.\n\n` : ""}Je serais ravi(e) d'échanger avec vous lors d'un entretien.\n\nCordialement,\n${profile.name || ""}`;
-}
-
-const mail = (j) => (j.description || "").match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/)?.[0];
-const KNOWN = "linux,docker,kubernetes,n8n,supabase,python,javascript,typescript,react,node,sql,postgresql,git,aws,azure,ansible,terraform,java,php,excel,marketing,comptabilité,vente,anglais,réseau,cybersécurité,devops".split(",");
-
-$("cv").onchange = async () => {
-  const file = $("cv").files[0];
-  if (!file) return;
-  try {
-    let text = "";
-    if (/\.pdf$/i.test(file.name)) {
-      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-      const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
-      for (let i = 1; i <= pdf.numPages; i++) text += (await (await pdf.getPage(i)).getTextContent()).items.map((x) => x.str).join(" ") + " ";
-    } else text = await file.text();
-    const words = ` ${norm(text).replace(/[^a-z0-9]+/g, " ")} `;
-    const found = KNOWN.filter((k) => words.includes(` ${norm(k)} `));
-    const all = new Set([...(profile.skills || "").split(",").map((x) => x.trim()).filter(Boolean), ...found]);
-    profile.skills = $("skills").value = [...all].join(", ");
-    save("profile", profile);
-    render();
-    $("msg").textContent = `${found.length} compétence(s) repérée(s) dans le CV. Vérifiez la liste.`;
-  } catch { $("msg").textContent = "Lecture du CV impossible. Essayez un fichier .txt."; }
+$("cv").onchange=async()=>{
+ const f=$("cv").files[0];if(!f)return;
+ try{
+  const raw=await readCV(f);
+  if(!raw.trim()){$("msg").textContent="Aucun texte lisible. Un CV scanné en image ne peut pas être lu.";return}
+  const t=` ${norm(raw).trim().replace(/ /g,"  ")} `;
+  const find=l=>count(t,l.map(k=>k.replace(/ /g,"  ")));
+  const clean=l=>l.map(([k,n])=>[k.replace(/  /g," "),n]);
+  const ranked=Object.entries(DOMAINS).filter(([,d])=>d.keys).map(([k,d])=>[k,clean(find(d.keys.split(",")))]).sort((x,y)=>y[1].length-x[1].length);
+  domain=ranked[0][1].length?ranked[0][0]:"autre";
+  hard=clean(find(Object.values(DOMAINS).flatMap(d=>d.keys?d.keys.split(","):[]))).slice(0,8);
+  soft=clean(find(SOFT)).slice(0,6);
+  theme();
+  const bars=(title,l)=>`<h3>${title}</h3>`+(l.map(([k,n])=>`<div>${esc(k)} (${n} mention${n>1?"s":""})</div><div class="bar"><i style="width:${Math.round(n/l[0][1]*100)}%"></i></div>`).join("")||"<p>Aucune repérée.</p>");
+  $("skills").innerHTML=bars("Hard skills",hard)+bars("Soft skills",soft)+"<small>Les barres comptent les mentions dans votre CV, pas votre niveau.</small>";
+  $("skills").hidden=false;
+  $("q").value=DOMAINS[domain].roles[0];
+  $("msg").textContent="CV analysé. Vérifiez le métier proposé.";
+  show();
+ }catch{$("msg").textContent="Lecture impossible. Essayez un autre format."}
 };
 
-function render() {
-  const f = $("filter").value;
-  const n = (x) => jobs.filter((j) => j.status === x).length;
-  $("stats").textContent = `Offres : ${jobs.length}. Envoyées : ${n("Envoyée")}. Entretiens : ${n("Entretien")}.`;
-  const shown = jobs.filter((j) => !f || j.status === f).sort((a, b) => score(b).pct - score(a).pct);
-  $("list").innerHTML = shown.map((j) => {
-    const s = score(j);
-    const late = j.status === "Envoyée" && Date.now() - j.sentAt > 7 * 864e5;
-    return `<article data-id="${esc(j.id)}"><div class="score" style="--p:${s.pct}">${s.pct}%</div><div>
-      <h2>${esc(j.title)}</h2>
-      <div>${esc(j.company)}, ${esc(j.city || "lieu non précisé")} (${esc(j.source)})</div>
-      ${late ? '<div class="late">À relancer : envoyée il y a plus de 7 jours</div>' : ""}
-      <div class="row">
-        <select aria-label="Statut">${STATUS.map((x) => `<option ${x === j.status ? "selected" : ""}>${x}</option>`).join("")}</select>
-        <button class="alt" data-a="letter">Préparer la lettre</button>
-        ${/^https?:\/\//.test(j.url) ? `<a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Voir l'offre</a>` : ""}
-        <button class="alt" data-a="del">Supprimer</button>
-      </div>
-      ${j.letter != null ? `<textarea rows="12" aria-label="Lettre">${esc(j.letter)}</textarea><button data-a="apply">Copier la lettre et ouvrir l'offre</button>${mail(j) ? ` <button class="alt" data-a="mail">Rédiger le mail</button>` : ""}` : ""}
-    </div></article>`;
-  }).join("") || "<p>Aucune offre ici. Lancez une recherche ou ajoutez une offre.</p>";
+function show(){
+ const d=DOMAINS[domain],typed=$("q").value.trim();
+ const roles=[...new Set([typed,...d.roles].filter(Boolean))];
+ const cards=roles.flatMap(r=>SITES.map(s=>[r,s])).slice(0,10);
+ const type=$("type").value,city=$("city").value.trim();
+ $("offers").innerHTML=cards.map(([r,[n,color,url]])=>`<article class="box"><span class="logo" style="background:${color}">${n}</span><b>${esc(type)} : ${esc(r)}</b><span>${esc(city||"France")}</span><a class="btn" target="_blank" rel="noopener noreferrer" href="${url(encodeURIComponent(`${type} ${r}`),encodeURIComponent(city))}">Voir les offres</a><button type="button" data-job="${esc(r)}">Préparer la lettre</button></article>`).join("");
 }
+$("search").onsubmit=e=>{e.preventDefault();show()};
+$("offers").onclick=e=>{const j=e.target.dataset.job;if(!j)return;$("job").value=j;$("letterBox").hidden=false;$("letterBox").scrollIntoView()};
 
-function links() {
-  const q = encodeURIComponent($("q").value), c = encodeURIComponent($("city").value);
-  const sites = {
-    LinkedIn: `https://www.linkedin.com/jobs/search/?keywords=${q}&location=${c || "France"}`,
-    Indeed: `https://fr.indeed.com/jobs?q=${q}&l=${c}`,
-    HelloWork: `https://www.hellowork.com/fr-fr/emploi/recherche.html?k=${q}&l=${c}`,
-    "Welcome to the Jungle": `https://www.welcometothejungle.com/fr/jobs?query=${q}`,
-  };
-  $("links").innerHTML = "Chercher aussi sur " + Object.entries(sites).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(" ");
+$("gen").onclick=()=>{
+ const v=(id,d)=>$(id).value.trim()||d;
+ const type=$("type").value;
+ const list=l=>l.slice(0,4).map(x=>x[0]).join(", ");
+ $("letter").value=`${v("name","[Prénom Nom]")}
+[Adresse, téléphone, e-mail]
+
+${v("company","[Entreprise]")}
+
+Le ${new Date().toLocaleDateString("fr-FR",{day:"numeric",month:"long",year:"numeric"})}
+
+Objet : candidature (${type}) au poste de ${v("job","[Poste]")}
+
+Madame, Monsieur,
+
+Ma formation et mon parcours (${v("school","[formation et établissement]")}) me conduisent à vous proposer ma candidature au poste de ${v("job","[Poste]")} au sein de ${v("company","votre entreprise")}, pour le contrat suivant : ${type}.
+
+Mon CV met en avant les compétences suivantes : ${list(hard)||"[compétences techniques]"}. [Décrivez un projet ou une expérience : votre rôle, ce que vous avez fait et le résultat.]
+
+Sur le plan personnel, je m'appuie sur ces qualités : ${list(soft)||"[qualités]"}. [Expliquez pourquoi cette entreprise vous intéresse.]
+
+Je me tiens à votre disposition pour un entretien.
+
+Veuillez agréer, Madame, Monsieur, l'expression de mes salutations distinguées.
+
+${v("name","[Prénom Nom]")}`;
+};
+
+$("dl").onclick=async()=>{
+ if(!$("letter").value)$("gen").click();
+ const x=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+ const z=new JSZip();
+ z.file("[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+ z.file("_rels/.rels",'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+ z.file("word/document.xml",`<?xml version="1.0" encoding="UTF-8"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${$("letter").value.split("\n").map(l=>`<w:p><w:r><w:t xml:space="preserve">${x(l)}</w:t></w:r></w:p>`).join("")}</w:body></w:document>`);
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(await z.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}));
+ a.download="lettre-de-motivation.docx";a.click();
+};
+
+const cv=$("bg"),g=cv.getContext("2d");
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let dots=[];
+function theme(){
+ const d=DOMAINS[domain];
+ document.body.classList.toggle("dark",!!d.dark);
+ document.body.style.setProperty("--a",d.a);document.body.style.setProperty("--b",d.b);
+ cv.width=innerWidth;cv.height=innerHeight;
+ dots=Array.from({length:35},(_,i)=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:6+Math.random()*30,v:.2+Math.random()*.6,c:i%2?d.a:d.b,t:d.glyphs.length&&i%2?d.glyphs[i%d.glyphs.length]:""}));
+ paint();
 }
-
-for (const id of ["name", "skills", "pitch"]) {
-  $(id).value = profile[id] || "";
-  $(id).oninput = () => { profile[id] = $(id).value; save("profile", profile); };
-  $(id).onchange = render;
+function paint(){
+ g.clearRect(0,0,cv.width,cv.height);
+ for(const p of dots){
+  g.fillStyle=p.c;g.globalAlpha=p.t?.45:.14;
+  if(p.t){g.font="18px monospace";g.fillText(p.t,p.x,p.y)}else{g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}
+  p.y-=p.v;if(p.y<-40)p.y=cv.height+40;
+ }
 }
-$("filter").innerHTML = '<option value="">Toutes les offres</option>' + STATUS.map((s) => `<option>${s}</option>`).join("");
-$("filter").onchange = render;
-$("q").oninput = $("city").oninput = links;
-
-$("search").onsubmit = async (e) => {
-  e.preventDefault();
-  $("msg").textContent = "Recherche en cours…";
-  try {
-    const r = await fetch(`/api/jobs?${new URLSearchParams({ q: $("q").value, city: $("city").value })}`, { headers: { "x-app-password": $("pwd").value } });
-    const data = await r.json();
-    if (!r.ok) throw new Error(data.error);
-    $("msg").textContent = `${addJobs(data)} nouvelle(s) offre(s).`;
-  } catch (err) { $("msg").textContent = err.message; }
-};
-
-$("add").onsubmit = (e) => {
-  e.preventDefault();
-  addJobs([{ title: $("aTitle").value, company: $("aCompany").value, url: $("aUrl").value, description: $("aDesc").value, source: "Ajout manuel" }]);
-  e.target.reset();
-};
-
-$("list").onchange = (e) => {
-  const j = jobs.find((x) => x.id === e.target.closest("article").dataset.id);
-  if (e.target.tagName === "TEXTAREA") j.letter = e.target.value;
-  else {
-    const v = e.target.value;
-    if (v === "Envoyée" && !confirm("Confirmez-vous avoir relu et envoyé cette candidature ?")) return render();
-    if (v === "Envoyée") j.sentAt = Date.now();
-    j.status = v;
-  }
-  save("jobs", jobs);
-  render();
-};
-
-$("list").onclick = async (e) => {
-  const a = e.target.dataset.a;
-  if (!a) return;
-  const card = e.target.closest("article");
-  const j = jobs.find((x) => x.id === card.dataset.id);
-  if (a === "apply") {
-    navigator.clipboard.writeText(j.letter).then(() => { $("msg").textContent = "Lettre copiée. Après envoi, passez le statut à Envoyée."; }, () => { $("msg").textContent = "Copie impossible : copiez la lettre à la main."; });
-    if (/^https?:\/\//.test(j.url)) window.open(j.url, "_blank", "noopener");
-    return;
-  }
-  if (a === "mail") {
-    location.href = `mailto:${mail(j)}?subject=${encodeURIComponent(`Candidature : ${j.title}`)}&body=${encodeURIComponent(j.letter.replace(/^Objet.*\n\n/, ""))}`;
-    return;
-  }
-  if (a === "letter") j.letter ??= letter(j);
-  if (a === "del") jobs = jobs.filter((x) => x !== j);
-  save("jobs", jobs);
-  render();
-};
-
-links();
-render();
+function loop(){paint();requestAnimationFrame(loop)}
+onresize=theme;theme();show();if(!still)loop();
 </script>
 </body>
 </html>
