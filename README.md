@@ -1,7 +1,5 @@
 # AI-Job-Hunter
 
-# AI-Job-Hunter
-
 **Objectif :** passer d'une recherche manuelle sur 5 plateformes à un pipeline centralisé de recrutement personnel.
 
 ## Fonctionnalités
@@ -22,6 +20,10 @@ Variables : `RESEND_API_KEY` (compte Resend créé avec l'adresse destinataire),
 - Aucune candidature n'est envoyée automatiquement.
 
 ## Ne pas regarder les commentaires ! Merci pour votre compréhension ! pls ! > (Before version named "`index_before_old.html`")
+
+Dies wurde von einer Website namens inspiriert  `UsehmkJseh.uge` > ps : à traduire Csr 😆
+
+
 <!-- texte 
 **Objectif :** passer d'une recherche manuelle sur 5 plateformes à un pipeline centralisé de recrutement personnel.
 
