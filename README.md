@@ -21,7 +21,7 @@ Variables : `RESEND_API_KEY` (compte Resend créé avec l'adresse destinataire),
 ## Limites (but see before version with rapidAI..., but in this latest version ONLY USE EASELY TEST; how to functionniert hinter dem Jobsuchfilter....😂)- LinkedIn, Indeed et Welcome to the Jungle ne sont pas aspirés : seuls des liens de recherche sont proposés.
 - Aucune candidature n'est envoyée automatiquement.
 
-Ne pas regarder les commentaires ! Merci pour votre compréhension ! (Before version)
+Ne pas regarder les commentaires ! Merci pour votre compréhension ! (Before version named "index_before_old.html")
 <!-- texte 
 **Objectif :** passer d'une recherche manuelle sur 5 plateformes à un pipeline centralisé de recrutement personnel.
 
