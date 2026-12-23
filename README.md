@@ -7,6 +7,7 @@
 - Jusqu'à 10 offres France Travail, et liens vers LinkedIn, Indeed, HelloWork, Welcome to the Jungle
 - Lettre à partir d'un modèle, téléchargeable en .docx
 - Aucune candidature envoyée automatiquement
+- ICI, ON UTILISE QUE LE HTML FILE SLMT POUR LE FILTRE ! 
 
 ## Déploiement
 1. Sur francetravail.io, créez un compte et une application, puis ajoutez l'API « Offres d'emploi ».
