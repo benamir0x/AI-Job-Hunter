@@ -5,13 +5,14 @@
 ## Fonctionnalités actuelles
 - 🔎 Recherche d'offres via JSearch, et ajout d'offres à la main
 - 🔗 Liens de recherche directs vers LinkedIn, Indeed, HelloWork et Welcome to the Jungle
-- 📊 Score selon les compétences présentes dans le texte de l'offre
-- 📝 Lettre de motivation à partir d'un modèle, modifiable
 - 📄 Lecture du CV (PDF ou texte) pour repérer les compétences
-- ✉️ Candidature en un clic (copie la lettre, ouvre l'offre) et mail pré-rédigé
-- 📰 Newsletter quotidienne des offres du jour les plus pertinentes
 - 🔔 Suivi des candidatures, avec signal de relance après 7 jours
 - 👤 Aucune candidature envoyée automatiquement
+
+<!-- - ✉️ Candidature en un clic (copie la lettre, ouvre l'offre) et mail pré-rédigé, 
+- 📝 Lettre de motivation à partir d'un modèle, modifiable, 
+- 📊 Score selon les compétences présentes dans le texte de l'offre, 
+- 📰 Newsletter quotidienne des offres du jour les plus pertinentes -->
 
 ## Déploiement sur Vercel
 1. Créez un compte RapidAPI, abonnez-vous à « JSearch » (vérifiez les quotas et le prix) et copiez la clé.
@@ -54,3 +55,5 @@ Première version :
 - [ ] Déploiement des services avec Docker et Tailscale
       
 https://docs.rapidapi.com/docs/configuring-api-security
+
+idea : 0Cpramp
