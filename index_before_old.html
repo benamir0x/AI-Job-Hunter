@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Job-Hunter</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#10213a;--muted:#55657c;--bg:#f5f8fc;--card:#fff;--blue:#1f4fe0;--soft:#e7eeff;--amber:#955300;--line:#d9e2ef}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Bricolage Grotesque",system-ui,sans-serif}
+nav,main,header>div{max-width:920px;margin:auto;padding-left:20px;padding-right:20px}
+nav{display:flex;justify-content:space-between;align-items:center;padding-top:18px;padding-bottom:18px;font-weight:800}
+header{background:linear-gradient(var(--card),var(--soft));border-bottom:1px solid var(--line)}
+header>div{padding-top:40px;padding-bottom:48px;text-align:center}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0 0 16px}
+header p{color:var(--muted);font-size:1.15rem;max-width:34em;margin:0 auto 24px}
+.cta{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;padding:14px 28px;border-radius:99px;font-weight:600}
+ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding:0;margin:40px 0 0;text-align:left;list-style-position:inside}
+li{border-top:3px solid var(--blue);padding-top:10px;font-weight:600}
+main{padding-top:32px;padding-bottom:64px}
+input,textarea,select,button{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+input,textarea{width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button{cursor:pointer;background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+button.alt{background:var(--soft);border-color:var(--soft);color:var(--blue)}
+a{color:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0;align-items:center}
+.row>input{flex:1;min-width:180px}
+details,#search{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:0 0 16px}
+summary{cursor:pointer;font-weight:600}
+#stats{font-weight:600;margin-top:32px}
+article{display:grid;grid-template-columns:68px 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin:12px 0}
+article h2{font-size:1.2rem;line-height:1.3;margin:0}
+.score{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:var(--blue);background:radial-gradient(var(--card) 58%,transparent 60%),conic-gradient(var(--blue) calc(var(--p)*1%),var(--soft) 0)}
+.late{color:var(--amber);font-weight:600}
+@media (max-width:560px){article{grid-template-columns:1fr}#search>*{width:100%}}
+</style>
+</head>
+<body>
+<header>
+<nav><span>AI-Job-Hunter</span><a href="#app">Mon espace</a></nav>
+<div>
+  <h1>Les bonnes offres, triées pour vous.</h1>
+  <p>Chargez votre CV, lancez une recherche et préparez vos candidatures au même endroit. Vous gardez la main sur chaque envoi.</p>
+  <a class="cta" href="#app">Commencer ma recherche</a>
+  <ol><li>Ajoutez votre CV</li><li>Comparez les offres</li><li>Relisez et postulez</li></ol>
+</div>
+</header>
+<main id="app">
+
+<details open><summary>Mon profil</summary>
+  <div class="row"><input id="name" placeholder="Nom et prénom"><input id="skills" placeholder="Compétences séparées par des virgules : docker, n8n, linux"></div>
+  <div class="row"><label>Mon CV (PDF ou .txt) <input id="cv" type="file" accept=".pdf,.txt"></label></div>
+  <textarea id="pitch" rows="3" placeholder="Mon parcours en 2 ou 3 phrases (repris dans les lettres)"></textarea>
+</details>
+
+<form id="search" class="row">
+  <input id="q" placeholder="Poste recherché" required>
+  <input id="city" placeholder="Ville">
+  <input id="pwd" type="password" placeholder="Mot de passe de l'app" required>
+  <button>Rechercher</button>
+</form>
+<div class="row" id="links"></div>
+
+<details><summary>Ajouter une offre à la main</summary>
+  <form id="add">
+    <div class="row"><input id="aTitle" placeholder="Intitulé" required><input id="aCompany" placeholder="Entreprise" required><input id="aUrl" type="url" placeholder="Lien de l'offre"></div>
+    <textarea id="aDesc" rows="4" placeholder="Collez la description"></textarea>
+    <button>Ajouter l'offre</button>
+  </form>
+</details>
+
+<p id="msg" role="status"></p>
+<p id="stats"></p>
+<div class="row"><label for="filter">Afficher</label><select id="filter"></select></div>
+<div id="list"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const STATUS = ["Nouvelle", "À postuler", "Envoyée", "Entretien", "Refusée"];
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { $("msg").textContent = "Sauvegarde impossible dans ce navigateur."; } };
+let jobs = load("jobs", []);
+const profile = load("profile", {});
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const norm = (s) => s.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+
+function score(j) {
+  const skills = (profile.skills || "").split(",").map((s) => norm(s.trim())).filter(Boolean);
+  const text = norm(`${j.title} ${j.description}`);
+  const hit = skills.filter((s) => new RegExp(`(^|[^a-z0-9])${s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}($|[^a-z0-9])`).test(text));
+  return { pct: skills.length ? Math.round((hit.length / skills.length) * 100) : 0, hit };
+}
+
+function addJobs(found) {
+  const key = (j) => norm(`${j.title}|${j.company}|${j.city || ""}`);
+  const known = new Set(jobs.map(key));
+  const fresh = found.filter((j) => !known.has(key(j)) && known.add(key(j)));
+  jobs.push(...fresh.map((j) => ({ ...j, id: crypto.randomUUID(), status: "Nouvelle" })));
+  save("jobs", jobs);
+  render();
+  return fresh.length;
+}
+
+function letter(j) {
+  const { hit } = score(j);
+  return `Objet : candidature au poste de ${j.title}\n\nMadame, Monsieur,\n\nVotre offre de ${j.title} chez ${j.company} a retenu mon attention. ${profile.pitch || ""}\n\n${hit.length ? `Je peux notamment vous apporter mes compétences en ${hit.join(", ")}.\n\n` : ""}Je serais ravi(e) d'échanger avec vous lors d'un entretien.\n\nCordialement,\n${profile.name || ""}`;
+}
+
+const mail = (j) => (j.description || "").match(/[\w.+-]+@[\w-]+(\.[\w-]+)+/)?.[0];
+const KNOWN = "linux,docker,kubernetes,n8n,supabase,python,javascript,typescript,react,node,sql,postgresql,git,aws,azure,ansible,terraform,java,php,excel,marketing,comptabilité,vente,anglais,réseau,cybersécurité,devops".split(",");
+
+$("cv").onchange = async () => {
+  const file = $("cv").files[0];
+  if (!file) return;
+  try {
+    let text = "";
+    if (/\.pdf$/i.test(file.name)) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      const pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer(), isEvalSupported: false }).promise;
+      for (let i = 1; i <= pdf.numPages; i++) text += (await (await pdf.getPage(i)).getTextContent()).items.map((x) => x.str).join(" ") + " ";
+    } else text = await file.text();
+    const words = ` ${norm(text).replace(/[^a-z0-9]+/g, " ")} `;
+    const found = KNOWN.filter((k) => words.includes(` ${norm(k)} `));
+    const all = new Set([...(profile.skills || "").split(",").map((x) => x.trim()).filter(Boolean), ...found]);
+    profile.skills = $("skills").value = [...all].join(", ");
+    save("profile", profile);
+    render();
+    $("msg").textContent = `${found.length} compétence(s) repérée(s) dans le CV. Vérifiez la liste.`;
+  } catch { $("msg").textContent = "Lecture du CV impossible. Essayez un fichier .txt."; }
+};
+
+function render() {
+  const f = $("filter").value;
+  const n = (x) => jobs.filter((j) => j.status === x).length;
+  $("stats").textContent = `Offres : ${jobs.length}. Envoyées : ${n("Envoyée")}. Entretiens : ${n("Entretien")}.`;
+  const shown = jobs.filter((j) => !f || j.status === f).sort((a, b) => score(b).pct - score(a).pct);
+  $("list").innerHTML = shown.map((j) => {
+    const s = score(j);
+    const late = j.status === "Envoyée" && Date.now() - j.sentAt > 7 * 864e5;
+    return `<article data-id="${esc(j.id)}"><div class="score" style="--p:${s.pct}">${s.pct}%</div><div>
+      <h2>${esc(j.title)}</h2>
+      <div>${esc(j.company)}, ${esc(j.city || "lieu non précisé")} (${esc(j.source)})</div>
+      ${late ? '<div class="late">À relancer : envoyée il y a plus de 7 jours</div>' : ""}
+      <div class="row">
+        <select aria-label="Statut">${STATUS.map((x) => `<option ${x === j.status ? "selected" : ""}>${x}</option>`).join("")}</select>
+        <button class="alt" data-a="letter">Préparer la lettre</button>
+        ${/^https?:\/\//.test(j.url) ? `<a href="${esc(j.url)}" target="_blank" rel="noopener noreferrer">Voir l'offre</a>` : ""}
+        <button class="alt" data-a="del">Supprimer</button>
+      </div>
+      ${j.letter != null ? `<textarea rows="12" aria-label="Lettre">${esc(j.letter)}</textarea><button data-a="apply">Copier la lettre et ouvrir l'offre</button>${mail(j) ? ` <button class="alt" data-a="mail">Rédiger le mail</button>` : ""}` : ""}
+    </div></article>`;
+  }).join("") || "<p>Aucune offre ici. Lancez une recherche ou ajoutez une offre.</p>";
+}
+
+function links() {
+  const q = encodeURIComponent($("q").value), c = encodeURIComponent($("city").value);
+  const sites = {
+    LinkedIn: `https://www.linkedin.com/jobs/search/?keywords=${q}&location=${c || "France"}`,
+    Indeed: `https://fr.indeed.com/jobs?q=${q}&l=${c}`,
+    HelloWork: `https://www.hellowork.com/fr-fr/emploi/recherche.html?k=${q}&l=${c}`,
+    "Welcome to the Jungle": `https://www.welcometothejungle.com/fr/jobs?query=${q}`,
+  };
+  $("links").innerHTML = "Chercher aussi sur " + Object.entries(sites).map(([n, u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join(" ");
+}
+
+for (const id of ["name", "skills", "pitch"]) {
+  $(id).value = profile[id] || "";
+  $(id).oninput = () => { profile[id] = $(id).value; save("profile", profile); };
+  $(id).onchange = render;
+}
+$("filter").innerHTML = '<option value="">Toutes les offres</option>' + STATUS.map((s) => `<option>${s}</option>`).join("");
+$("filter").onchange = render;
+$("q").oninput = $("city").oninput = links;
+
+$("search").onsubmit = async (e) => {
+  e.preventDefault();
+  $("msg").textContent = "Recherche en cours…";
+  try {
+    const r = await fetch(`/api/jobs?${new URLSearchParams({ q: $("q").value, city: $("city").value })}`, { headers: { "x-app-password": $("pwd").value } });
+    const data = await r.json();
+    if (!r.ok) throw new Error(data.error);
+    $("msg").textContent = `${addJobs(data)} nouvelle(s) offre(s).`;
+  } catch (err) { $("msg").textContent = err.message; }
+};
+
+$("add").onsubmit = (e) => {
+  e.preventDefault();
+  addJobs([{ title: $("aTitle").value, company: $("aCompany").value, url: $("aUrl").value, description: $("aDesc").value, source: "Ajout manuel" }]);
+  e.target.reset();
+};
+
+$("list").onchange = (e) => {
+  const j = jobs.find((x) => x.id === e.target.closest("article").dataset.id);
+  if (e.target.tagName === "TEXTAREA") j.letter = e.target.value;
+  else {
+    const v = e.target.value;
+    if (v === "Envoyée" && !confirm("Confirmez-vous avoir relu et envoyé cette candidature ?")) return render();
+    if (v === "Envoyée") j.sentAt = Date.now();
+    j.status = v;
+  }
+  save("jobs", jobs);
+  render();
+};
+
+$("list").onclick = async (e) => {
+  const a = e.target.dataset.a;
+  if (!a) return;
+  const card = e.target.closest("article");
+  const j = jobs.find((x) => x.id === card.dataset.id);
+  if (a === "apply") {
+    navigator.clipboard.writeText(j.letter).then(() => { $("msg").textContent = "Lettre copiée. Après envoi, passez le statut à Envoyée."; }, () => { $("msg").textContent = "Copie impossible : copiez la lettre à la main."; });
+    if (/^https?:\/\//.test(j.url)) window.open(j.url, "_blank", "noopener");
+    return;
+  }
+  if (a === "mail") {
+    location.href = `mailto:${mail(j)}?subject=${encodeURIComponent(`Candidature : ${j.title}`)}&body=${encodeURIComponent(j.letter.replace(/^Objet.*\n\n/, ""))}`;
+    return;
+  }
+  if (a === "letter") j.letter ??= letter(j);
+  if (a === "del") jobs = jobs.filter((x) => x !== j);
+  save("jobs", jobs);
+  render();
+};
+
+links();
+render();
+</script>
+</body>
+</html>
