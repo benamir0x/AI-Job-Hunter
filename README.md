@@ -23,6 +23,9 @@
 ### Objectif final
 Construire un assistant personnel de recrutement, modulaire, sécurisé et évolutif, capable de simplifier et d'optimiser l'ensemble du processus de candidature.
 
+Collecte → Analyse → Classement → Génération → Validation → Candidature → Suivi
+
 Author : benamir0x
 
 à voir avec ce lien A NE PARTAGER / https:/xxxxxBNxxxxxx/arianegroup-recrutement-france/ 
+
