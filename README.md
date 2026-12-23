@@ -1,5 +1,27 @@
 # AI-Job-Hunter
 
+# AI-Job-Hunter
+
+**Objectif :** passer d'une recherche manuelle sur 5 plateformes à un pipeline centralisé de recrutement personnel.
+
+## Fonctionnalités
+- Analyse du CV par mots-clés (hard et soft skills)
+- Jusqu'à 10 offres France Travail, et liens vers LinkedIn, Indeed, HelloWork, Welcome to the Jungle
+- Lettre à partir d'un modèle, téléchargeable en .docx
+- Aucune candidature envoyée automatiquement
+
+## Déploiement
+1. Sur francetravail.io, créez un compte et une application, puis ajoutez l'API « Offres d'emploi ».
+2. Dans Vercel, ajoutez `FT_CLIENT_ID` et `FT_CLIENT_SECRET`.
+3. Redéployez.
+
+## Newsletter (facultative)
+Variables : `RESEND_API_KEY` (compte Resend créé avec l'adresse destinataire), `CRON_SECRET`, `MAIL_TO`, `JOB_QUERY`, `JOB_DEPT`, `SKILLS`, `MIN_SCORE`. Envoi chaque matin.
+
+## Limites (but see before version with rapidAI..., but in this latest version ONLY USE EASELY TEST; how to functionniert hinter dem Jobsuchfilter....😂)- LinkedIn, Indeed et Welcome to the Jungle ne sont pas aspirés : seuls des liens de recherche sont proposés.
+- Aucune candidature n'est envoyée automatiquement.
+
+<!-- texte 
 **Objectif :** passer d'une recherche manuelle sur 5 plateformes à un pipeline centralisé de recrutement personnel.
 
 ## Fonctionnalités actuelles
@@ -55,3 +77,6 @@ Première version :
 
 Tester Brièvemement (en cours)
 HvIdeo by Cp-ram
+
+
+ -->
